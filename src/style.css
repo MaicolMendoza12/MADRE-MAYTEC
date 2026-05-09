@@ -1099,20 +1099,13 @@ body.cinematic-body {
    These are separate from the cinematic viewer theme.
    ═══════════════════════════════════════════════════════════ */
 
-/* When main.js is running the creator, body doesn't have .cinematic-body */
-body:not(.cinematic-body) {
-  font-family: 'Manrope', 'Cormorant Garamond', sans-serif;
-  background: radial-gradient(circle at top, #fff7f7 0%, #fee2e2 45%, #fecaca 100%);
-  color: #3f1d1d;
-  overflow-x: hidden;
-  min-height: 100vh;
-}
+/* When main.js is running the creator, we use the cinematic theme now */
 
 /* Intro screen */
 .intro {
   position: fixed;
   inset: 0;
-  background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 45%, #ef4444 100%);
+  background: var(--dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1134,51 +1127,54 @@ body:not(.cinematic-body) {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(2.4rem, 7vw, 4rem);
   margin-bottom: 1rem;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  color: var(--rose);
+  text-shadow: 0 0 30px var(--glow);
 }
 
 .intro-subtitle {
   font-size: 1.4rem;
   margin-bottom: 2rem;
   opacity: 0.9;
+  color: rgba(255,255,255,0.8);
 }
 
 .start-btn {
-  background: linear-gradient(135deg, #fff1f2, #fecaca);
-  color: #7f1d1d;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: white;
   border: none;
   padding: 1rem 2.2rem;
   font-size: 1.15rem;
   border-radius: 50px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 14px 40px rgba(127,29,29,0.22);
+  box-shadow: 0 14px 40px rgba(255,105,180,0.3);
   font-family: 'Manrope', sans-serif;
   font-weight: 600;
 }
 
 .start-btn:hover {
   transform: scale(1.05);
-  box-shadow: 0 20px 50px rgba(127,29,29,0.32);
+  box-shadow: 0 20px 50px rgba(255,105,180,0.5);
 }
 
 /* Creator form */
 .creator {
   min-height: 100vh;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   padding: 2rem;
 }
 
 .glass-container {
-  background: rgba(255,255,255,0.58);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(185,28,28,0.12);
+  background: var(--glass);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
   border-radius: 20px;
   padding: 3rem;
-  box-shadow: 0 22px 60px rgba(127,29,29,0.18);
+  box-shadow: var(--shadow-glow);
   max-width: 600px;
   width: 100%;
   margin: 2rem 0;
@@ -1195,15 +1191,16 @@ body:not(.cinematic-body) {
 .maytec-logo-small {
   width: 80px;
   height: auto;
-  filter: brightness(0.5);
+  filter: brightness(0) invert(1) opacity(0.8);
 }
 
 .creator h2 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2.4rem;
   text-align: center;
-  color: #b91c1c;
+  color: var(--rose);
   margin: 0;
+  text-shadow: 0 0 20px var(--glow);
 }
 
 .form-group { margin-bottom: 1.75rem; }
@@ -1212,7 +1209,7 @@ body:not(.cinematic-body) {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
-  color: #3f1d1d;
+  color: rgba(255,255,255,0.9);
 }
 
 .form-group input,
@@ -1220,21 +1217,21 @@ body:not(.cinematic-body) {
 .form-group select {
   width: 100%;
   padding: 1rem;
-  border: 1px solid rgba(185,28,28,0.2);
+  border: 1px solid var(--glass-border);
   border-radius: 10px;
-  background: rgba(255,255,255,0.85);
+  background: rgba(0,0,0,0.3);
   font-family: 'Manrope', sans-serif;
   font-size: 1rem;
   transition: all 0.3s ease;
-  color: #3f1d1d;
+  color: #fff;
 }
 
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #b91c1c;
-  box-shadow: 0 0 0 3px rgba(185,28,28,0.12);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255,105,180,0.2);
 }
 
 .examples {
@@ -1245,9 +1242,9 @@ body:not(.cinematic-body) {
 }
 
 .example-btn {
-  background: rgba(185,28,28,0.08);
-  border: 1px solid #b91c1c;
-  color: #b91c1c;
+  background: rgba(255,105,180,0.1);
+  border: 1px solid var(--primary);
+  color: var(--rose);
   padding: 0.45rem 1rem;
   border-radius: 20px;
   cursor: pointer;
@@ -1256,7 +1253,7 @@ body:not(.cinematic-body) {
   font-family: 'Manrope', sans-serif;
 }
 
-.example-btn:hover { background: #b91c1c; color: white; }
+.example-btn:hover { background: var(--primary); color: white; }
 
 #photoPreview {
   display: flex;
@@ -1270,12 +1267,13 @@ body:not(.cinematic-body) {
   height: 80px;
   object-fit: cover;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  border: 1px solid var(--glass-border);
 }
 
 .submit-btn {
   width: 100%;
-  background: linear-gradient(135deg, #991b1b, #ef4444);
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
   color: white;
   border: none;
   padding: 1rem;
@@ -1283,14 +1281,14 @@ body:not(.cinematic-body) {
   border-radius: 50px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 12px 36px rgba(127,29,29,0.24);
+  box-shadow: 0 12px 36px rgba(255,105,180,0.3);
   font-family: 'Manrope', sans-serif;
   font-weight: 600;
 }
 
 .submit-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 20px 50px rgba(127,29,29,0.32);
+  box-shadow: 0 20px 50px rgba(255,105,180,0.5);
 }
 
 /* Warning modal */
@@ -1370,7 +1368,7 @@ body.blurred > *:not(.warning-modal) {
   position: relative;
   min-height: 100svh;
   overflow-x: hidden;
-  background: linear-gradient(180deg, #7f1d1d 0%, #991b1b 40%, #450a0a 100%);
+  background: var(--dark);
 }
 
 .viewer-content {
