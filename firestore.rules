@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /memories/{memoryId} {
+      allow read: if true;
+
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          'motherName',
+          'dedication',
+          'imageUrls',
+          'music',
+          'createdAt',
+          'expiresAt',
+          'status',
+          'visits',
+          'shares'
+        ])
+        && request.resource.data.motherName is string
+        && request.resource.data.motherName.size() > 0
+        && request.resource.data.motherName.size() <= 100
+        && request.resource.data.dedication is string
+        && request.resource.data.dedication.size() > 0
+        && request.resource.data.dedication.size() <= 800
+        && request.resource.data.imageUrls is list
+        && request.resource.data.imageUrls.size() <= 5
+        && request.resource.data.music in ['romantic', 'instrumental']
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt < request.time + duration.value(7, 'd')
+        && request.resource.data.status == 'active'
+        && request.resource.data.visits == 0
+        && request.resource.data.shares == 0;
+
+      allow update: if
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'visits',
+          'shares',
+          'lastVisit'
+        ])
+        && request.resource.data.motherName == resource.data.motherName
+        && request.resource.data.dedication == resource.data.dedication
+        && request.resource.data.imageUrls == resource.data.imageUrls
+        && request.resource.data.music == resource.data.music
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.expiresAt == resource.data.expiresAt
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.visits is int
+        && request.resource.data.shares is int
+        && request.resource.data.visits >= resource.data.visits
+        && request.resource.data.shares >= resource.data.shares;
+
+      allow delete: if false;
+    }
+  }
+}

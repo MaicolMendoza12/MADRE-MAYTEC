@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/maytec-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Un mensaje especial para ti — Día de la Madre" />
+    <meta name="theme-color" content="#050505" />
+    <title>Un mensaje especial para ti 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="cinematic-body">
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!--  ESCENA 1: INTRO CINEMÁTICA NEGRA           -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="cinematic-intro" class="cinematic-intro">
+      <canvas id="intro-particles-canvas"></canvas>
+      <div class="intro-inner">
+        <div class="intro-line intro-line-1">✦</div>
+        <div class="intro-line intro-line-2" id="intro-text">Tienes un mensaje especial…</div>
+        <div class="intro-line intro-line-3" id="intro-sub">para alguien muy especial</div>
+        <div class="intro-loader">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="intro-vignette"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!--  ESCENA 2-5: EXPERIENCIA PRINCIPAL          -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="experience" class="experience hidden">
+
+      <!-- Three.js canvas de fondo -->
+      <div id="threejs-container"></div>
+
+      <!-- Pétalos CSS cayendo -->
+      <div id="petals-container" aria-hidden="true"></div>
+
+      <!-- Partículas CSS -->
+      <div id="particles" aria-hidden="true"></div>
+
+      <!-- ── CONTENIDO PRINCIPAL ── -->
+      <div class="exp-content">
+
+        <!-- ESCENA 2: Explosión emocional (oculta inicialmente) -->
+        <div id="scene-explosion" class="scene-explosion hidden">
+          <div class="explosion-hearts" aria-hidden="true">
+            <span>💖</span><span>✨</span><span>🌸</span><span>💕</span><span>⭐</span>
+            <span>💗</span><span>🌺</span><span>💫</span><span>🌸</span><span>💖</span>
+          </div>
+          <p class="explosion-title">Para la mejor mamá del mundo</p>
+          <p class="explosion-heart-big">💖</p>
+        </div>
+
+        <!-- ESCENA 3: Nombre de la madre -->
+        <div id="scene-name" class="scene-name hidden">
+          <div class="name-glow-ring" aria-hidden="true"></div>
+          <h1 id="motherNameDisplay" class="mother-name">Mamá</h1>
+          <p id="dedicationDisplay" class="dedication-text"></p>
+        </div>
+
+        <!-- ESCENA 4: Galería Polaroid -->
+        <div id="scene-gallery" class="scene-gallery hidden">
+          <div class="gallery-3d" id="gallery"></div>
+        </div>
+
+        <!-- ESCENA 5: Frases emocionales -->
+        <div id="scene-phrases" class="scene-phrases hidden">
+          <div class="phrase-container">
+            <p class="phrase-quote">"</p>
+            <p id="randomPhrase" class="phrase-text"></p>
+            <button id="changePhraseBtn" class="change-phrase-btn" aria-label="Cambiar frase">
+              <span class="btn-icon">✦</span> Cambiar frase
+            </button>
+          </div>
+        </div>
+
+        <!-- COUNTDOWN -->
+        <div id="countdown" class="countdown hidden" aria-live="polite"></div>
+
+        <!-- ESCENA 6: CARTA INTERACTIVA -->
+        <div id="scene-carta" class="scene-carta hidden">
+          <div class="carta-wrapper">
+            <!-- Sobre cerrado (estado inicial) -->
+            <div id="envelope" class="envelope" role="button" aria-label="Abrir carta" tabindex="0">
+              <div class="envelope-back"></div>
+              <div class="envelope-flap" id="env-flap"></div>
+              <div class="envelope-body">
+                <div class="envelope-heart">💌</div>
+                <p class="envelope-hint">Toca para abrir tu carta</p>
+              </div>
+              <div class="envelope-front-left"></div>
+              <div class="envelope-front-right"></div>
+              <div class="envelope-bottom"></div>
+            </div>
+            <!-- Carta desplegada (hidden until opened) -->
+            <div id="carta-paper" class="carta-paper hidden">
+              <div class="carta-decoration carta-dec-top">✦ ✦ ✦</div>
+              <p class="carta-dear" id="carta-dear">Querida Mamá,</p>
+              <div class="carta-body" id="carta-body"></div>
+              <p class="carta-firma">Con todo mi amor 💖</p>
+              <div class="carta-decoration carta-dec-bottom">✦ ✦ ✦</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL COMPARTIR -->
+        <div id="share-panel" class="share-panel hidden">
+          <div class="link-panel">
+            <label class="link-label" for="generatedUrl">Enlace del recuerdo</label>
+            <div class="link-row">
+              <input id="generatedUrl" class="link-input" type="text" readonly value="" aria-label="URL del recuerdo">
+              <button id="copyLinkBtn" class="share-btn copy-btn" aria-label="Copiar enlace">Copiar</button>
+            </div>
+          </div>
+          <div class="share-buttons">
+            <button id="whatsappBtn" class="share-btn whatsapp" aria-label="Compartir en WhatsApp">📱 WhatsApp</button>
+            <button id="facebookBtn" class="share-btn facebook" aria-label="Compartir en Facebook">📘 Facebook</button>
+            <button id="twitterBtn" class="share-btn twitter" aria-label="Compartir en Twitter">🐦 Twitter</button>
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer-brand">
+          <p>Creado con 💖 por <strong>MayTec</strong></p>
+        </footer>
+
+        <!-- TIKTOK SECTION -->
+        <div id="tiktok-section" class="tiktok-section hidden">
+          <div class="tiktok-card">
+            <div class="tiktok-logo-wrap">
+              <svg class="tiktok-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.83a8.17 8.17 0 0 0 4.78 1.52V6.9a4.84 4.84 0 0 1-1.01-.21z"/>
+              </svg>
+            </div>
+            <div class="tiktok-text">
+              <p class="tiktok-title">¿Te gustó este regalo?</p>
+              <p class="tiktok-sub">Sígueme en TikTok para más momentos especiales 💖</p>
+            </div>
+            <a href="https://www.tiktok.com/@may_tec_" target="_blank" rel="noopener noreferrer" class="tiktok-btn" aria-label="Seguir en TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.83a8.17 8.17 0 0 0 4.78 1.52V6.9a4.84 4.84 0 0 1-1.01-.21z"/></svg>
+              Seguir @may_tec_
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /exp-content -->
+    </div><!-- /experience -->
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!--  CONTROL DE MÚSICA FLOTANTE                 -->
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Control de música flotante -->
+    <div id="music-control" class="music-control" role="button" aria-label="Control de música" tabindex="0">
+      <div class="music-hint">🎵 Toca para música</div>
+      <div class="music-icon" id="music-icon">🎵</div>
+      <div class="music-waves" id="music-waves" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Interaction burst layer (corazones al tocar) -->
+    <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
+
+    <script type="module" src="/src/viewer.js"></script>
+  </body>
+</html>
